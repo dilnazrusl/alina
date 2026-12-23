@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>С днём рождения, Алина!</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#8F0E18;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+.s{position:fixed;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;color:#FAF7F2;background:radial-gradient(circle,#8F0E18,#7A0C15);opacity:0;visibility:hidden;transform:scale(1.04);transition:.7s}
+.s.on{opacity:1;visibility:visible;transform:none}
+.s.on .a{animation:in .9s backwards;animation-delay:calc(var(--i,0)*.18s + .2s)}
+@keyframes in{from{opacity:0;translate:var(--x,0) var(--y,26px)}}
+h1,h2{font-family:'Marck Script',cursive;font-weight:400;text-align:center;line-height:1.15;padding:0 4vw}
+h1{font-size:clamp(38px,min(9vw,11vh),96px)}h2{font-size:clamp(30px,min(7vw,7vh),64px)}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.h{transition:scale .25s,filter .25s}.h:hover{scale:1.07;filter:brightness(1.08)}.h:active{scale:.94}
+.next{position:absolute;bottom:calc(1.8vh + env(safe-area-inset-bottom));left:50%;translate:-50% 0;font-size:22px;text-decoration:underline;text-underline-offset:5px;z-index:5;white-space:nowrap;text-shadow:0 1px 6px #0008}
+.s.on .next.a{animation-name:fade}@keyframes fade{from{opacity:0}}
+.d{position:absolute;width:clamp(34px,9vmin,90px);height:clamp(42px,11vmin,110px);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;pointer-events:none;z-index:3}
+.bl{left:4%;bottom:6%}.br{right:4%;bottom:6%}
+img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+
+#s1{background:#FAF7F2;color:#9A0D18}
+.env{position:relative;width:min(84vw,54vh,520px);aspect-ratio:3/2;background:#9A0D18;box-shadow:0 18px 35px #4a000840}
+.env svg{position:absolute;inset:0;width:100%;height:100%}
+.seal{position:absolute;left:50%;top:56%;width:22%;aspect-ratio:1;margin:-11% 0 0 -11%;border-radius:47% 53% 50% 50%;background:radial-gradient(circle at 35% 30%,#f7e08a,#D4AF37 55%,#9c7a18);box-shadow:0 4px 9px #0006,inset 0 0 0 5px #b8952b;color:#7d5f0c;font-size:min(9vw,6vh,54px)}
+p{text-align:center;padding:0 16px;font-size:clamp(16px,2.6vh,24px)}
+
+#s2>img{position:absolute;inset:0}#s2:after,#s4:after{content:"";position:absolute;inset:0;background:#20000570}
+#s2>div{z-index:2;text-align:center;text-shadow:0 2px 14px #000a}
+
+.menu{display:flex;gap:5vw;align-items:flex-end;justify-content:center}
+.menu button{display:flex;flex-direction:column;align-items:center;font-size:30px}
+.menu svg{width:min(26vw,38vh,260px);height:min(26vw,38vh,260px)}
+@media(max-aspect-ratio:1/1){.menu{flex-direction:column;align-items:center;gap:1vh}.menu svg{width:21vh;height:21vh}.menu button{font-size:22px}}
+
+#s4>img{position:absolute;inset:0}
+.grid{position:absolute;z-index:2;right:4vw;top:12vh;display:grid;grid-template-columns:1fr 1fr;gap:2vmin;width:min(42vw,62vh)}
+.pol{background:#fffdf8;padding:6% 6% 22%;box-shadow:0 8px 20px #0007;rotate:var(--r)}.pol img{aspect-ratio:4/5;height:auto}
+.open{position:absolute;z-index:3;left:5vw;bottom:5vh;width:min(46vw,56vh,520px);aspect-ratio:1.25;rotate:-7deg}
+.back,.front{position:absolute;left:0;bottom:0;width:100%;height:62%;background:#76070f}
+.front{background:#9A0D18;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.flap{position:absolute;left:0;bottom:62%;width:100%;height:30%;background:#850b15;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.sheet{position:absolute;left:7%;right:7%;top:0;bottom:8%;background:#f8f0df;color:#4a1015;padding:7% 5%;text-align:center;font-size:clamp(12px,2.2vmin,21px);z-index:1;transition:.7s;-webkit-mask:radial-gradient(9px at 50% 9px,#000 98%,#0000) 50% 0/18px 100%,linear-gradient(#000 0 0) 0 9px/100% 100% no-repeat}
+.sheet b{display:block;font-size:1.25em;text-decoration:underline;margin-bottom:6%}
+.open.fly .sheet{translate:0 -55%;scale:1.25}
+@media(max-aspect-ratio:1/1){.grid{width:88vw;max-width:46vh;right:50%;translate:50% 0;top:8vh}.open{width:82vw;max-width:44vh;bottom:4vh}}
+
+#s5{flex-direction:row;gap:3vw;padding:3vh 3vw 8vh;align-items:stretch}
+.letter{width:min(66vw,620px);overflow-y:auto;background:repeating-linear-gradient(115deg,#fffefa,#f5f0e6 90px,#fffefa 170px);color:#32191a;padding:clamp(14px,3vw,36px);font-size:clamp(15px,2.15vh,21px);line-height:1.4;box-shadow:0 10px 30px #0006}
+.letter p{text-align:left;padding:0;font-size:inherit;margin-bottom:.8em}
+.s.on .letter{animation-name:unfold}@keyframes unfold{from{opacity:0;translate:-15vw 30vh;scale:.6 .15}}
+.mid{display:flex;flex-direction:column;justify-content:space-around;width:5vw;position:relative}.mid .d{position:static;width:100%}
+.strip{display:flex;flex-direction:column;gap:6px;background:#fff;padding:7px 7px 18px;box-shadow:0 8px 20px #0006;min-height:0}
+.strip img{flex:1;min-height:0}
+#s5 .strip{width:min(23vw,22vh)}
+#s5>.bl{left:1%;bottom:1%;width:40px}
+
+#s6{display:grid;grid-template-columns:1fr 1.5fr 1fr;grid-template-areas:"l c r";align-items:center;gap:2vw;padding:2vh 3vw 8vh}
+.col{display:flex;flex-direction:column;gap:4vh;--y:0px}.L{grid-area:l;--x:-80px}.R{grid-area:r;--x:80px}
+.card{background:#fffdf8;color:#3a1517;padding:1em;text-align:center;font-size:clamp(12.5px,2.3vh,21px);line-height:1.2;box-shadow:0 6px 16px #0005;rotate:-3deg}.card:nth-child(2){rotate:2.5deg}.R .card{rotate:3deg}.R .card:nth-child(2){rotate:-2deg}
+.c{grid-area:c;text-align:center;min-width:0;--y:-60vh}.c svg{width:100%;height:56vh}
+.sign{position:absolute;right:3%;bottom:2%;opacity:.4;font:26px 'Marck Script',cursive}
+@media(max-aspect-ratio:1/1){#s6{grid-template-columns:1fr 1fr;grid-template-areas:"c c" "l r";grid-template-rows:auto auto;align-content:center;gap:2vh 4vw}.c svg{height:34vh}.c h2{font-size:30px}.col{gap:1.2vh}.card{padding:.6em}}
+
+.box{position:relative;width:min(96vw,108vh);height:min(88vh,100vw)}
+.box>*{position:absolute}
+.cloth{left:8%;top:7%;width:66%;height:74%;background:#fff;padding:9px;filter:drop-shadow(0 8px 12px #0007)}
+.cloth i,.torn{display:block;width:100%;height:100%;background:repeating-linear-gradient(0deg,#b3121f80 0 18px,#0000 18px 36px),repeating-linear-gradient(90deg,#b3121f80 0 18px,#0000 18px 36px),#fff}
+.oval{left:11%;top:25%;width:28%;height:36%;border:7px solid #fff;border-radius:46%;overflow:hidden}
+.box>.p2{left:40%;top:12%;width:27%;--r:5deg}
+.p2:before{content:"";position:absolute;width:40%;height:22px;left:30%;top:-11px;background:#c51d2b;box-shadow:0 2px 4px #0005}
+.cam{left:1%;bottom:4%;width:38%;rotate:-8deg;aspect-ratio:1.55;border-radius:12px;background:linear-gradient(#eee,#9a9da1 45%,#d6d8da);box-shadow:0 8px 18px #0008}
+.cam img{position:absolute;left:7%;top:20%;width:63%;height:68%;border:4px solid #222}
+.cam:before{content:"";position:absolute;right:6%;top:36%;width:17%;aspect-ratio:1;border-radius:50%;background:#333;border:5px solid #eee}
+.cam:after{content:"";position:absolute;left:12%;top:-7%;width:22%;height:8%;background:#aaa;border-radius:4px}
+.box>.strip{width:14%;height:82%;top:5%;padding:5px}
+.stamp{left:2%;top:9%;width:17%;aspect-ratio:.8;border:5px dotted #fff}
+.xx{left:40%;bottom:4%;letter-spacing:4px;font-size:22px}
+.mini{left:54%;top:64%;width:min(27%,190px);aspect-ratio:1;z-index:4;border-radius:50%}
+@media(max-aspect-ratio:1/1){.box{height:86vh}.cloth{left:4%;width:68%;height:62%}.oval{left:6%;top:30%;width:34%;height:27%}.box>.p2{left:33%;top:8%;width:36%}.cam{width:52%;bottom:8%}.box>.strip{width:18%;height:84%}.mini{left:49%;top:60%;width:31%}.xx{left:8%;bottom:0}}
+
+.disc{border-radius:50%;background:radial-gradient(circle,#FAF7F2 0 1.5%,#a5101c 2% 17%,#0000 17.5%),repeating-radial-gradient(circle,#111 0 3px,#262626 4px 5px);box-shadow:0 0 40px #0008}
+.big{position:absolute;width:min(120vh,120vw);aspect-ratio:1;left:max(-60vh,-60vw);top:50%;margin-top:max(-60vh,-60vw);animation:spin 14s linear infinite}
+.big:after{content:"♪";position:absolute;left:50%;top:39%;font-size:6vmin;color:#fff}
+@keyframes spin{to{rotate:360deg}}
+.song{position:absolute;right:4vw;top:6vh;width:56vw;z-index:2}
+.video{position:absolute;right:5vw;top:50%;translate:0 -40%;width:min(60vw,110vh);aspect-ratio:16/9;z-index:2;background:#000;border:6px solid #fff}
+iframe{width:100%;height:100%;border:0}
+.yt{position:absolute;right:5vw;bottom:13vh;z-index:3;text-decoration:underline;font-size:18px}
+@media(max-aspect-ratio:1/1){.song{width:88vw;right:6vw}.video{width:90vw;translate:0 -30%}.big{top:58%}.yt{bottom:11vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="gift" viewBox="0 0 60 70"><path d="M10 34h40v30H10zM6 24h48v10H6zM30 24v40M30 24C8 22 14 4 30 24 46 4 52 22 30 24"/></symbol>
+<symbol id="bal" viewBox="0 0 60 80"><ellipse cx="18" cy="20" rx="11" ry="14"/><ellipse cx="42" cy="17" rx="11" ry="14"/><ellipse cx="30" cy="36" rx="11" ry="14"/><path d="M18 34Q14 56 30 76M42 31Q48 56 30 76M30 50v26"/></symbol>
+<symbol id="heart" viewBox="0 0 60 60"><path d="M30 52C-12 24 14-4 30 17 46-4 72 24 30 52Z"/></symbol>
+<symbol id="note" viewBox="0 0 70 70"><path d="M22 54V14l36-8v40M22 24l36-8"/><ellipse cx="14" cy="55" rx="8" ry="6"/><ellipse cx="50" cy="47" rx="8" ry="6"/></symbol>
+</svg>
+
+<section class="s on" id="s1">
+<h1 class="a">С днём рождения!</h1>
+<div class="env a" style="--i:1"><svg viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 200L150 95 300 200" fill="#8a0a15"/><path d="M0 0L150 118 300 0Z" fill="#a9141f" stroke="#6d0610"/></svg><button class="seal h" data-go="2" aria-label="Открыть письмо">♥</button></div>
+<p class="a" style="--i:2">Нажми на печать, чтобы открыть</p>
+<svg class="d bl"><use href="#gift"/></svg><svg class="d br" style="bottom:auto;top:14%"><use href="#bal"/></svg>
+</section>
+
+<section class="s" id="s2">
+<img src="img/p4.jpg" alt="">
+<div><p class="a">23.12</p><h1 class="a" style="--i:1">С днём рождения, Алина!</h1><p class="a" style="--i:2">Надеюсь, этот маленький подарок тебя порадует</p></div>
+<svg class="d bl"><use href="#gift"/></svg><svg class="d br"><use href="#bal"/></svg>
+<button class="next h a" style="--i:3" data-go="3">Нажми сюда</button>
+</section>
+
+<section class="s" id="s3">
+<h1 class="a">Это для тебя</h1>
+<div class="menu">
+<button class="h a" style="--i:1" data-go="4"><svg viewBox="0 0 200 200"><path fill="#FAF7F2" d="M15 50h170v110H15z"/><path fill="none" stroke="#cdbfae" stroke-width="3" d="M15 160l70-58M185 160l-70-58M15 50l85 68 85-68"/><circle cx="100" cy="116" r="17" fill="#9A0D18" stroke="#c4323d" stroke-width="3"/></svg>Message</button>
+<button class="h a" style="--i:2" data-go="6"><svg class="bq" data-paper="dots" viewBox="0 0 300 340"></svg>Flower</button>
+<button class="h a" style="--i:3" data-go="7"><svg viewBox="0 0 200 200"><ellipse cx="100" cy="165" rx="90" ry="17" fill="#e8ddd0"/><path fill="#fffaf2" d="M30 85l110-30 32 28v65L62 176l-32-25z"/><path fill="#f0e4d4" d="M30 85l32 25v66l-32-25z"/><path fill="#b3121f" d="M30 112l32 25 110-28v11L62 148l-32-25z"/><path fill="#fff" d="M30 85l110-30 32 28-110 27z"/><path fill="#c5162a" d="M100 38c35-6 27 36 2 46-22-13-35-42-2-46"/><path fill="#3f7a3b" d="M84 38l18 3 13-13v14l12 4-27 3z"/><path stroke="#ffd9a0" stroke-width="3" d="M95 52v3M108 56v3M100 68v3"/></svg>Cake</button>
+</div>
+</section>
+
+<section class="s" id="s4">
+<img src="img/we4.jpg" alt="">
+<div class="grid">
+<div class="pol a" style="--r:-6deg;--i:1"><img src="img/we1.jpg" alt=""></div><div class="pol a" style="--r:5deg;--i:2"><img src="img/we3.jpg" alt=""></div>
+<div class="pol a" style="--r:4deg;--i:3"><img src="img/we4.jpg" alt=""></div><div class="pol a" style="--r:-5deg;--i:4"><img src="img/we5.jpg" alt=""></div>
+</div>
+<div class="open h a" style="--i:5" id="open" role="button" tabindex="0"><div class="back"></div><div class="flap"></div><div class="sheet"><b>Нажми, чтобы прочитать</b>С днём рождения, дорогая моя Алина! ❤️<br>Моя самая родная, нежная и прекрасная девочка!</div><div class="front"></div></div>
+<svg class="d" style="right:4%;top:2%;height:60px"><use href="#heart"/></svg>
+</section>
+
+<section class="s" id="s5">
+<div class="letter a">
+<p>С днём рождения, дорогая моя Алина! ❤️</p>
+<p>Моя самая родная, нежная и прекрасная девочка! Поздравляю тебя с твоим днём и хочу пожелать тебе самого большого счастья, искренней любви, крепкого здоровья и исполнения всех твоих желаний.</p>
+<p>Пусть в твоей жизни всегда будет много поводов улыбаться, пусть каждый день приносит радость, приятные сюрпризы и незабываемые моменты. Желаю тебе всегда оставаться такой же милой, доброй, искренней и особенной. Никогда не сомневайся в себе, цени себя и помни, насколько ты прекрасный человек.</p>
+<p>Пусть рядом всегда будут люди, которые искренне дорожат тобой, поддерживают тебя и делают счастливой. Желаю, чтобы все твои мечты сбывались, а впереди тебя ждало только самое прекрасное. Будь самой счастливой, Алиночка! ❤️</p>
+</div>
+<div class="mid"><svg class="d"><use href="#heart"/></svg><svg class="d"><use href="#bal"/></svg></div>
+<div class="strip a" style="--i:2"><img src="img/we2.jpg" alt=""><img src="img/we4.jpg" alt=""><img src="img/we3.jpg" alt=""><img src="img/we5.jpg" alt=""></div>
+<svg class="d bl"><use href="#gift"/></svg>
+<button class="next h a" style="--i:3" data-go="3">Нажми сюда</button>
+</section>
+
+<section class="s" id="s6">
+<div class="col L"><div class="card a" style="--i:2">Ты невероятно добрая и светлая — рядом с тобой всегда тепло.</div><div class="card a" style="--i:3">Ты искренняя и настоящая, и в этом твоя особая красота.</div><div class="card a" style="--i:4">Ты сильная и нежная одновременно, и этим восхищаешь.</div></div>
+<div class="c a"><svg class="bq" data-paper="kraft" viewBox="0 0 300 340"></svg><h2>Твои любимые цветы</h2><p>Гортензии, пионы и нежные розы</p></div>
+<div class="col R"><div class="card a" style="--i:5">Ты умеешь радовать и поддерживать тех, кто тебе дорог.</div><div class="card a" style="--i:6">Ты заслуживаешь самого большого счастья и исполнения всех мечт.</div><div class="card a" style="--i:7">Ты уникальная и по-настоящему прекрасный человек — никогда не забывай об этом.</div></div>
+<div class="sign">с любовью ♡</div>
+<button class="next h a" style="--i:8" data-go="3">Нажми сюда</button>
+</section>
+
+<section class="s" id="s7">
+<div class="box">
+<div class="stamp a"></div>
+<div class="cloth a"><i></i></div>
+<div class="oval a" style="--i:1"><img src="img/p1.jpg" alt=""></div>
+<div class="pol p2 a" style="--i:2"><img src="img/p11.jpg" alt=""></div>
+<div class="cam a" style="--i:3"><img src="img/p8.jpg" alt=""></div>
+<div class="strip a" style="right:14%;rotate:-7deg;--i:4"><img src="img/p2.jpg" alt=""><img src="img/p6.jpg" data-alt="img/p3.jpg" alt=""><img src="img/p9.jpg" alt=""><img src="img/p10.jpg" alt=""></div>
+<div class="strip a" style="right:2%;rotate:6deg;--i:5"><img src="img/p12.jpg" alt=""><img src="img/p13.jpg" alt=""><img src="img/p14.jpg" data-alt="img/p5.jpg" alt=""><img src="img/p7.jpg" data-alt="img/p15.jpg" alt=""></div>
+<div class="xx a" style="--i:6">xxxxxxxxxxx</div>
+<button class="mini h a" style="--i:7" data-go="8" aria-label="Нажми, чтобы послушать"><svg viewBox="0 0 100 100" class="disc" width="100%"><path id="arc" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0" fill="none"/><text fill="#fff" font-size="9"><textPath href="#arc" textLength="200">Нажми, чтобы послушать ♪</textPath></text></svg></button>
+</div>
+</section>
+
+<section class="s" id="s8">
+<div class="big disc"></div>
+<h2 class="song a">Эта песня напоминает мне о тебе</h2>
+<div class="video a" style="--i:1" id="video"></div>
+<a class="yt a" style="--i:2" href="https://www.youtube.com/watch?v=-IJGUgnMTQo" target="_blank" rel="noopener">Открыть на YouTube</a>
+<svg class="d br" style="bottom:3%"><use href="#note"/></svg>
+<button class="next h a" style="--i:3" data-go="2">Нажми сюда</button>
+</section>
+
+<script>
+const $=s=>document.querySelector(s);
+function go(n){
+  document.querySelectorAll('.s').forEach(s=>{const on=s.id==='s'+n;s.classList.toggle('on',on);s.inert=!on});
+  $('#open').classList.remove('fly');
+  $('#video').innerHTML=n==8?'<iframe src="https://www.youtube.com/embed/-IJGUgnMTQo" title="Мот — Когда мужчина влюблён" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':'';
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+const open=()=>{$('#open').classList.add('fly');setTimeout(()=>go(5),650)};
+$('#open').onclick=open;$('#open').onkeydown=e=>{if(e.key==='Enter')open()};
+go(1);
+
+/* букеты */
+document.querySelectorAll('.bq').forEach(svg=>{
+  let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+  const C=(x,y,rad,f)=>`<circle cx="${x}" cy="${y}" r="${rad}" fill="${f}" stroke="#c98f99" stroke-width=".5"/>`;
+  const hyd=(x,y)=>{let s='';for(let i=0;i<38;i++){const a=r()*6.3,d=Math.sqrt(r())*40,px=x+Math.cos(a)*d,py=y+Math.sin(a)*d,f=['#fff8f2','#f6e3e6','#eef0e4'][i%3];for(const[u,v]of[[-4,0],[4,0],[0,-4],[0,4]])s+=C(px+u,py+v,4.6,f);s+=C(px,py,1.5,'#d9c27a')}return s};
+  const peony=(x,y)=>{let s='';[['#f3bcc7',34,11],['#f7ccd4',24,9],['#fadbe0',14,7],['#fde9ec',6,5]].forEach(([f,d,n])=>{for(let i=0;i<n;i++){const a=i/n*6.3+d;s+=C(x+Math.cos(a)*d*.75,y+Math.sin(a)*d*.75,d*.4+6,f)}});return s};
+  const rose=(x,y)=>{let s=C(x,y,17,'#f4c3cb');for(let i=0;i<6;i++){const d=15-i*2.3;s+=`<path d="M${x-d} ${y}a${d} ${d} 0 0 1 ${d*1.8} ${i%2?3:-3}" transform="rotate(${i*115} ${x} ${y})" fill="none" stroke="#c9697c" stroke-width="1.8"/>`}return s};
+  const dots=svg.dataset.paper==='dots';
+  let s='';for(let i=0;i<22;i++){const x=45+r()*210,y=45+r()*140;s+=`<ellipse cx="${x}" cy="${y}" rx="9" ry="25" fill="${i%2?'#5d7d52':'#7e9a6d'}" transform="rotate(${(x-150)*.7} ${x} ${y})"/>`}
+  s+=hyd(78,115)+hyd(222,112)+hyd(150,62)+peony(125,128)+peony(190,162)+peony(198,75);
+  [[92,70],[160,115],[105,178],[235,162],[60,155],[148,180]].forEach(p=>s+=rose(...p));
+  const paper=dots?'#fff':'#c49a6c';
+  const wrap='M35 150Q95 215 150 190Q205 215 265 150L180 330H120Z';
+  s+=`<defs><pattern id="dt" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3.5" fill="#b3121f"/></pattern></defs><path d="${wrap}" fill="${paper}"/>`;
+  if(dots)s+=`<path d="${wrap}" fill="url(#dt)"/>`;
+  s+=`<path d="M35 150L150 265 120 330ZM265 150L150 265 180 330Z" fill="#0001"/><g fill="#fff" stroke="#d8cfc2" stroke-width="2"><path d="M150 260C90 225 90 295 150 260C210 225 210 295 150 260"/><path d="M147 262L120 318l17-5 7 13 10-62 10 62 7-13 17 5-31-56Z"/><circle cx="150" cy="261" r="9"/></g>`;
+  svg.innerHTML=s;
+});
+
+/* три дополнительных фото сменяют друг друга в фотолентах */
+document.querySelectorAll('[data-alt]').forEach(i=>{new Image().src=i.dataset.alt;setInterval(()=>{const t=i.getAttribute('src');i.src=i.dataset.alt;i.dataset.alt=t},3500)});
+</script>
+</body>
+</html>
