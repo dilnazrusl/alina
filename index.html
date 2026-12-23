@@ -151,7 +151,7 @@ iframe{width:100%;height:100%;border:0}
 
 <section class="s" id="s6">
 <div class="col L"><div class="card a" style="--i:2">Ты невероятно добрая и светлая — рядом с тобой всегда тепло.</div><div class="card a" style="--i:3">Ты искренняя и настоящая, и в этом твоя особая красота.</div><div class="card a" style="--i:4">Ты сильная и нежная одновременно, и этим восхищаешь.</div></div>
-<div class="c a"><svg class="bq" data-paper="kraft" viewBox="0 0 300 340"></svg><h2>Твои любимые цветы</h2><p>Гортензии, пионы и нежные розы</p></div>
+<div class="c a"><svg class="bq" data-paper="kraft" viewBox="0 0 300 340"></svg><h2>Самый красивый цветочек — это ты</h2></div>
 <div class="col R"><div class="card a" style="--i:5">Ты умеешь радовать и поддерживать тех, кто тебе дорог.</div><div class="card a" style="--i:6">Ты заслуживаешь самого большого счастья и исполнения всех мечт.</div><div class="card a" style="--i:7">Ты уникальная и по-настоящему прекрасный человек — никогда не забывай об этом.</div></div>
 <div class="sign">с любовью ♡</div>
 <button class="next h a" style="--i:8" data-go="3">Нажми сюда</button>
@@ -180,11 +180,14 @@ iframe{width:100%;height:100%;border:0}
 <button class="next h a" style="--i:3" data-go="2">Нажми сюда</button>
 </section>
 
+<audio id="bg" src="music.mp3" loop preload="auto"></audio>
 <script>
 const $=s=>document.querySelector(s);
 function go(n){
   document.querySelectorAll('.s').forEach(s=>{const on=s.id==='s'+n;s.classList.toggle('on',on);s.inert=!on});
   $('#open').classList.remove('fly');
+  const bg=$('#bg');bg.volume=.5;
+  if(n==1||n==8)bg.pause();else bg.play().catch(()=>{});
   $('#video').innerHTML=n==8?'<iframe src="https://www.youtube.com/embed/-IJGUgnMTQo" title="Мот — Когда мужчина влюблён" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':'';
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
